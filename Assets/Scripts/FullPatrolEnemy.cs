@@ -2,12 +2,13 @@ using JetBrains.Annotations;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
+using System.Collections;
 
 public class FullPatrolEnemy : MonoBehaviour
 {
     private enum State
     {
-        Patrol, Wait, Chase, Return
+        Patrol, Wait, Chase, Return, Idle, Attack, Death
     }
     private State currentState = State.Patrol;
 
@@ -34,9 +35,6 @@ public class FullPatrolEnemy : MonoBehaviour
     [Header("Daño")]
     public int damageAmount = 1;
 
-    [Header("Vida")]
-    public int playerHealth = 10;
-
     [Header("Detección de paredes")]
     public float detectionDistance = 0.5f;
     public LayerMask wallLayer;
@@ -47,6 +45,42 @@ public class FullPatrolEnemy : MonoBehaviour
     private Rigidbody2D rb2d;
     private SpriteRenderer sr;
 
+    [Header("Vida del jefe y furia")]
+    public int maxHealth = 100;
+    public int currentHealth = 100;
+    public int rageThreshold = 30;
+    private bool isRaging = false;
+    private bool hasTriggeredZoneShake = false;
+    private int damageAccumulatedForRing = 0;
+
+    [Header("Aura")]
+    public GameObject rageAuraObject;
+
+    [Header("Ataque ligero")]
+    public int meleeDamage = 2;
+    public float meleeRage = 1.2f;
+    public float meleeCooldown = 1.5f;
+
+    [Header("Ataques fuertes")]
+    public GameObject energyBallPrefabs;
+    public Transform firePoint;
+    public int energyBallDamage = 5;
+    public float energyBallSpeed = 5f;
+    public float energyBallAoeRadius = 2f;
+    public float rangedCooldown = 6f;
+
+    public GameObject ringOrbPrefab;
+    public int ringOrbCount = 6;
+    public int ringOrbDamage = 4;
+    public float ringOrbSpeed = 5f;
+    public float ringDelayAfterDamage = 1.5f;
+    private float attackTimer = 0f;
+    private bool isAttacking = false;
+
+    [Header("Muerte y recompensa")]
+    public GameObject explotionVfxPrefab;
+    public GameObject portalGemPrefab;
+    public float deathExplotionDelay = 1.2f;
 
     void Start()
     {

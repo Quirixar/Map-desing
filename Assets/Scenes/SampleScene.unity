@@ -231,7 +231,7 @@ Transform:
   m_GameObject: {fileID: 164430798}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.263, y: 0.505, z: 0}
+  m_LocalPosition: {x: 8.46, y: -1.38, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -828,7 +828,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 2, y: 2}
-    newSize: {x: 1, y: 1}
+    newSize: {x: 2, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -884,15 +884,15 @@ SpriteRenderer:
   m_SortingLayer: 7
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3935032340282478731, guid: 941c3a5dc6f15d74ab60316f40d5d7be, type: 3}
+  m_Sprite: {fileID: -1409448038111149204, guid: 94f8dfa3ead21254c9de48f0bc218728, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 2, y: 2}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!4 &307298315
 Transform:
@@ -903,7 +903,7 @@ Transform:
   m_GameObject: {fileID: 307298307}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.49, y: 0.09, z: 0}
+  m_LocalPosition: {x: 2.988, y: -0.477, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1498,7 +1498,7 @@ Transform:
   m_GameObject: {fileID: 445511518}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.933, y: 0.081, z: -10}
+  m_LocalPosition: {x: 4.7, y: -0.48, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1686,7 +1686,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.933, y: 0.081, z: -10}
+  m_LocalPosition: {x: 4.7, y: -0.48, z: -10}
   m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3309,11 +3309,31 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 2048
   damageAmount: 5
-  playerHealth: 100
   detectionDistance: 0.5
   wallLayer:
     serializedVersion: 2
     m_Bits: 512
+  maxHealth: 100
+  currentHealth: 100
+  rageThreshold: 30
+  rageAuraObject: {fileID: 0}
+  meleeDamage: 2
+  meleeRage: 1.2
+  meleeCooldown: 1.5
+  energyBallPrefabs: {fileID: 0}
+  firePoint: {fileID: 0}
+  energyBallDamage: 5
+  energyBallSpeed: 5
+  energyBallAoeRadius: 2
+  rangedCooldown: 5
+  ringOrbPrefab: {fileID: 0}
+  ringOrbCount: 6
+  ringOrbDamage: 4
+  ringOrbSpeed: 5
+  ringDelayAfterDamage: 1.5
+  explotionVfxPrefab: {fileID: 0}
+  portalGemPrefab: {fileID: 0}
+  deathExplotionDelay: 1.2
 --- !u!50 &1068898357
 Rigidbody2D:
   serializedVersion: 5
@@ -3491,7 +3511,7 @@ Transform:
   m_GameObject: {fileID: 1068898351}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.98, y: 0.18, z: 0}
+  m_LocalPosition: {x: 1.44, y: -0.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4135,7 +4155,7 @@ Transform:
   m_GameObject: {fileID: 1637522359}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.933, y: 0.081, z: 0}
+  m_LocalPosition: {x: 4.7, y: -0.48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
