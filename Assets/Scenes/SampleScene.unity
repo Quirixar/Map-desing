@@ -1286,7 +1286,9 @@ CompositeCollider2D:
   m_GeometryType: 0
   m_GenerationType: 0
   m_EdgeRadius: 0
-  m_ColliderPaths: []
+  m_ColliderPaths:
+  - m_Collider: {fileID: 431098586}
+    m_ColliderPaths: []
   m_CompositePaths:
     m_Paths: []
   m_VertexDistance: 0.0005
@@ -2587,7 +2589,9 @@ CompositeCollider2D:
   m_GeometryType: 0
   m_GenerationType: 0
   m_EdgeRadius: 0
-  m_ColliderPaths: []
+  m_ColliderPaths:
+  - m_Collider: {fileID: 941259389}
+    m_ColliderPaths: []
   m_CompositePaths:
     m_Paths: []
   m_VertexDistance: 0.0005
@@ -3191,7 +3195,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1bed9aca84bcc5f4c9618eddebbcab72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDead
-  destroyDelay: 0
 --- !u!114 &1068898354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3204,30 +3207,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23e3fb6dbe2fa1b4eb820fd430ea654a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthSystem
-  maxHealth: 100
-  currentHealth: 0
-  onHealthChanged:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 733963268}
-        m_TargetAssemblyTypeName: FloatingHealthBar, Assembly-CSharp
-        m_MethodName: UpdateBar
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  onDeath:
-    m_PersistentCalls:
-      m_Calls: []
-  onTakeDamage:
-    m_PersistentCalls:
-      m_Calls: []
-  invincibleTime: 1
 --- !u!114 &1068898355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3292,48 +3271,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdacbab8d208726449b288951839d243, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FullPatrolEnemy
-  wayPoints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  moveSpeed: 2
-  chaseSpeed: 2
-  returnSpeed: 2
-  arrivalRadius: 0.15
-  stopChaseDistance: 0.6
-  waitTime: 3
-  detectionRadius: 5
-  loseRadius: 7
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 2048
-  damageAmount: 5
-  detectionDistance: 0.5
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 512
-  maxHealth: 100
-  currentHealth: 100
-  rageThreshold: 30
-  rageAuraObject: {fileID: 0}
-  meleeDamage: 2
-  meleeRage: 1.2
-  meleeCooldown: 1.5
-  energyBallPrefabs: {fileID: 0}
-  firePoint: {fileID: 0}
-  energyBallDamage: 5
-  energyBallSpeed: 5
-  energyBallAoeRadius: 2
-  rangedCooldown: 5
-  ringOrbPrefab: {fileID: 0}
-  ringOrbCount: 6
-  ringOrbDamage: 4
-  ringOrbSpeed: 5
-  ringDelayAfterDamage: 1.5
-  explotionVfxPrefab: {fileID: 0}
-  portalGemPrefab: {fileID: 0}
-  deathExplotionDelay: 1.2
 --- !u!50 &1068898357
 Rigidbody2D:
   serializedVersion: 5
@@ -4229,7 +4166,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1652854583
 Transform:
   m_ObjectHideFlags: 0

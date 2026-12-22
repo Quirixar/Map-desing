@@ -1,8 +1,10 @@
 using JetBrains.Annotations;
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Audio;
+using UnityEngine.Playables;
 using UnityEngine.Rendering;
-using System.Collections;
 
 public class FullPatrolEnemy : MonoBehaviour
 {
@@ -35,10 +37,6 @@ public class FullPatrolEnemy : MonoBehaviour
     [Header("Daño")]
     public int damageAmount = 1;
 
-    [Header("Detección de paredes")]
-    public float detectionDistance = 0.5f;
-    public LayerMask wallLayer;
-
     [Header("Componentes internos")]
     private Vector2 originPosition;
     private Transform playerTarget;
@@ -65,7 +63,7 @@ public class FullPatrolEnemy : MonoBehaviour
     public float meleeCooldown = 1.5f;
 
     [Header("Ataques fuertes")]
-    public GameObject energyBallPrefabs;
+    public GameObject energyBallPrefab;
     public Transform firePoint;
     public int energyBallDamage = 5;
     public float energyBallSpeed = 5f;
@@ -81,7 +79,7 @@ public class FullPatrolEnemy : MonoBehaviour
     private bool isAttacking = false;
 
     [Header("Muerte y recompensa")]
-    public GameObject explotionVfxPrefab;
+    public GameObject explotionVFXPrefab;
     public GameObject portalGemPrefab;
     public float deathExplotionDelay = 1.2f;
 
@@ -96,14 +94,12 @@ public class FullPatrolEnemy : MonoBehaviour
 
     [Header("Camera")]
     public CameraShake cameraShake;
-    public shakeDuration = 0.5f;
+    public float shakeDuration = 0.5f;
     public float shakeMagnitude = 0.25f;
 
-    [Header("Wall Detection")]
-    public float detectionDistante = 0.5f;
+    [Header("Detección de paredes")]
+    public float detectionDistance = 0.5f;
     public LayerMask wallLayer;
-
-
 
 
     void Start()
@@ -130,7 +126,7 @@ public class FullPatrolEnemy : MonoBehaviour
             case State.Wait: TickWait(); break;
             case State.Chase: TickChase(); break;
             case State.Return: TickReturn(); break;
-            case State.Attack: rbd2.linearVelocity = Vector2.zero; break;
+            case State.Attack: rb2d.linearVelocity = Vector2.zero; break;
         }
         UpdateAnimations();
 
@@ -209,8 +205,9 @@ public class FullPatrolEnemy : MonoBehaviour
         }
         if (dist <= stopChaseDistance)
         {
-            rb2d.linearVelocity = Vector2.zero; return;
+            rb2d.linearVelocity = Vector2.zero;
             FaceTarget(playerTarget.position);
+            return;
         }
         MoveTowards(playerTarget.position, GetCurrentSpeed(chaseSpeed));
 
@@ -300,6 +297,86 @@ public class FullPatrolEnemy : MonoBehaviour
         if (currentState != State.Death) currentState = State.Chase;
     }
 
+    public void SpawnEnergyBall()
+    {
+        if (energyBallPrefab == null || playerTarget == null) return;
+
+        Vector3 spawnPos = firePoint != null ? firePoint.position : transform.position;
+        Vector3 dir = ((Vector2)playerTarget.position - (Vector2)spawnPos).normalized;
+
+        GameObject proj = Instantiate(energyBallPrefab, spawnPos, Quaternion.identity);
+        BossProjectile bp = proj.GetComponent<BossProjectile>();
+        if (bp != null)
+        {
+            bp.Initialize(dir, energyBallSpeed, GetCurrentDamage(energyBallDamage), true, energyBallAoeRadius);
+        }
+        //PlaySound(energyBallLaunchSound);
+    }
+
+    private IEnumerator PerformRingAttackAfterDelay()
+    {
+        yield return new WaitForSeconds(ringDelayAfterDamage);
+        if (currentState == State.Death) yield break;
+
+        if (animator != null) animator.SetTrigger("Attack");
+        //PlaySound(ringLaunchSound);
+        if (ringOrbPrefab == null) yield break;
+
+        float angleStep = 360f / ringOrbCount;
+        for (int i = 0; i < ringOrbCount; i++)
+        {
+            float angle = i * angleStep * Mathf.Deg2Rad;
+            Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+
+            GameObject orb = Instantiate(ringOrbPrefab, transform.position, Quaternion.identity);
+            BossProjectile bp = orb.GetComponent<BossProjectile>();
+            if (bp != null)
+            {
+                bp.Initialize(dir, ringOrbSpeed, GetCurrentDamage(ringOrbDamage), false, 0f);
+            }
+        }
+    }
+
+    private IEnumerator PerformDeath()
+    {
+        currentState = State.Death;
+        rb2d.linearVelocity = Vector2.zero;
+        GetComponent<Collider2D>().enabled = false;
+
+        if (rageAuraObject != null) rageAuraObject.SetActive(false);
+        if (animator != null) animator.SetTrigger("Death");
+
+        yield return new WaitForSeconds(deathExplotionDelay);
+
+        //PlaySound(deathExplotionSound);
+        if (explotionVFXPrefab != null)
+        {
+            Instantiate(explotionVFXPrefab, transform.position, Quaternion.identity);
+        }
+        if (portalGemPrefab != null)
+        {
+            Instantiate(portalGemPrefab, transform.position, Quaternion.identity);
+        }
+        Destroy(gameObject, 0.2f);
+    }
+
+    private void UpdateAnimations()
+    {
+        if (animator == null) return;
+
+        bool isMoving = rb2d.linearVelocity.sqrMagnitude > 0.01f;
+        animator.SetBool("isMoving", isMoving);
+
+        Vector2 animatorDir = isMoving ? rb2d.linearVelocity.normalized : lastMoveDir;
+        animator.SetFloat("MoveX", animatorDir.x);
+        animator.SetFloat("MoveY", animatorDir.y);
+    }
+
+    /*private void PlaySound(AudioClip clip)
+    {
+        if (audioSource != null && clip != null) audioSource.PlayOneShot(clip);
+    }*/
+
     public void ApplyMeleeDamage()
     {
         if (playerTarget == null || currentState == State.Death) return;
@@ -313,7 +390,6 @@ public class FullPatrolEnemy : MonoBehaviour
 
     private IEnumerator PerformEnergyBallAttack()
     {
-
         isAttacking = true;
         currentState = State.Attack;
         rb2d.linearVelocity = Vector2.zero;
@@ -328,16 +404,17 @@ public class FullPatrolEnemy : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D other)
     {
+        if (currentState == State.Death) return;
         if (!other.gameObject.CompareTag("Player")) return;
         var dmg = other.gameObject.GetComponent<HealthSystem>();
-        if (dmg != null) dmg.TakeDamage(damageAmount);
+
+        if (dmg != null) dmg.TakeDamage(GetCurrentDamage(damageAmount));
     }
 
     bool IsWallNear()
     {
-        Vector2 facingDirection = sr.flipX ? Vector2.left : Vector2.right;
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, facingDirection, detectionDistance, wallLayer);
-        Debug.DrawRay(transform.position, facingDirection * detectionDistance, hit.collider != null ? Color.green:Color.red);
+        RaycastHit2D hit = Physics2D.Raycast(transform.position, lastMoveDir, detectionDistance, wallLayer);
+        Debug.DrawRay(transform.position, lastMoveDir * detectionDistance, hit.collider != null ? Color.green : Color.red);
         return hit.collider != null;
     }
 
@@ -345,7 +422,11 @@ public class FullPatrolEnemy : MonoBehaviour
     {
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, detectionRadius);
+
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, loseRadius);
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, meleeRange);
     }
 }
