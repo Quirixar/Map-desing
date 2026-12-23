@@ -365,7 +365,7 @@ public class FullPatrolEnemy : MonoBehaviour
         if (animator == null) return;
 
         bool isMoving = rb2d.linearVelocity.sqrMagnitude > 0.01f;
-        animator.SetBool("isMoving", isMoving);
+        animator.SetBool("IsMoving", isMoving);
 
         Vector2 animatorDir = isMoving ? rb2d.linearVelocity.normalized : lastMoveDir;
         animator.SetFloat("MoveX", animatorDir.x);
